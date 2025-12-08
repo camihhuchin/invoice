@@ -15,7 +15,7 @@ import jakarta.persistence.Table;
 public class Invoice {
 	
 	@Id
-	private String invoice_id;
+	private Integer invoice_id;
 
 	private Integer user_id;
 	
@@ -26,6 +26,8 @@ public class Invoice {
 	private Double taxes;
 
 	private Double total;
+	
+	private Integer status;
 
 	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @JoinColumn(name = "invoice_id", referencedColumnName = "invoice_id")
@@ -35,7 +37,7 @@ public class Invoice {
 		
 	}
 
-	public Invoice(String invoice_id, Integer user_id, String created_at, Double subtotal, Double taxes, Double total,
+	public Invoice(Integer invoice_id, Integer user_id, String created_at, Double subtotal, Double taxes, Double total,
 			List<InvoiceItem> items) {
 		super();
 		this.invoice_id = invoice_id;
@@ -47,11 +49,11 @@ public class Invoice {
 		this.items = items;
 	}
 
-	public String getInvoice_id() {
+	public Integer getInvoice_id() {
 		return invoice_id;
 	}
 
-	public void setInvoice_id(String invoice_id) {
+	public void setInvoice_id(Integer invoice_id) {
 		this.invoice_id = invoice_id;
 	}
 
@@ -102,6 +104,16 @@ public class Invoice {
 	public void setItems(List<InvoiceItem> items) {
 		this.items = items;
 	}
+
+	public Integer getStatus() {
+		return status;
+	}
+
+	public void setStatus(Integer status) {
+		this.status = status;
+	}
+	
+	
 
 	
 }
